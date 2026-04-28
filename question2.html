@@ -1,0 +1,43 @@
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.*;
+
+@SpringBootApplication
+public class MyApplication {
+
+    public static void main(String[] args) {
+        var context = SpringApplication.run(MyApplication.class, args);
+
+        MyService service = context.getBean(MyService.class);
+        System.out.println(service.process());
+    }
+
+    @Component
+    static class MyComponent {
+        public String getData() {
+            return "component";
+        }
+    }
+
+    @Repository
+    static class MyRepository {
+        public String fetch() {
+            return "repository";
+        }
+    }
+
+    @Service
+    static class MyService {
+        private final MyComponent component;
+        private final MyRepository repository;
+
+        public MyService(MyComponent component, MyRepository repository) {
+            this.component = component;
+            this.repository = repository;
+        }
+
+        public String process() {
+            return component.getData() + " " + repository.fetch();
+        }
+    }
+}
